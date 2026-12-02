@@ -1,0 +1,31 @@
+
+stages:
+
+  validate:
+    cmd: python src/validate_data.py
+
+    deps:
+      - src/validate_data.py
+      - data/mental_tiredness_score_prediction_dataset.csv
+
+    outs:
+      - reports/data_validation.json
+
+
+  train:
+    cmd: python pipeline_tracking.py
+
+    deps:
+      - pipeline_tracking.py
+      - data/mental_tiredness_score_prediction_dataset.csv
+      - reports/data_validation.json
+
+    params:
+      - train.n_trials
+      - train.random_state
+
+    outs:
+      - model.pkl
+
+    metrics:
+      - reports/metrics.json

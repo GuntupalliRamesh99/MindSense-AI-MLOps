@@ -1,0 +1,46 @@
+schema: '2.0'
+stages:
+  validate:
+    cmd: python src/validate_data.py
+    deps:
+    - path: data/mental_tiredness_score_prediction_dataset.csv
+      hash: md5
+      md5: 672598573197b60b58ffb0239e84e607
+      size: 1333697
+    - path: src/validate_data.py
+      hash: md5
+      md5: 661e0cf5061707f9523a9f1243388bd3
+      size: 1257
+    outs:
+    - path: reports/data_validation.json
+      hash: md5
+      md5: 47a8bceae93d6b3593d75d54c7526b8b
+      size: 157
+  train:
+    cmd: python pipeline_tracking.py
+    deps:
+    - path: data/mental_tiredness_score_prediction_dataset.csv
+      hash: md5
+      md5: 672598573197b60b58ffb0239e84e607
+      size: 1333697
+    - path: pipeline_tracking.py
+      hash: md5
+      md5: b943276a2a032a6437d646ddbb494762
+      size: 11203
+    - path: reports/data_validation.json
+      hash: md5
+      md5: 47a8bceae93d6b3593d75d54c7526b8b
+      size: 157
+    params:
+      params.yaml:
+        train.n_trials: 20
+        train.random_state: 42
+    outs:
+    - path: model.pkl
+      hash: md5
+      md5: 2a2b6b04d0953d3cb2b541991c3de82d
+      size: 6024
+    - path: reports/metrics.json
+      hash: md5
+      md5: 807490ea6fdf8e68fa6f857a1e5dc72e
+      size: 258

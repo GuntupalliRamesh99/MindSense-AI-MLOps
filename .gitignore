@@ -1,0 +1,28 @@
+/model.pkl
+
+# Python virtual environment
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# DVC cache
+.dvc/cache/
+
+# MLflow tracking files
+mlruns/
+mlflow.db
+*.db-wal
+*.db-shm
+
+# Testing cache
+.pytest_cache/
+
+# Environment variables and secrets
+.env
+.streamlit/secrets.toml
+
+# DVC-managed model output
+/model.pkl
